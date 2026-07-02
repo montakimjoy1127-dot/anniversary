@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just One More Thing ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+font-family:Poppins,sans-serif;
+
+background:linear-gradient(-45deg,#09090f,#171228,#24163d,#0f172a);
+
+background-size:400% 400%;
+
+animation:bgMove 18s ease infinite;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+
+}
+
+.card{
+
+width:370px;
+
+max-width:94%;
+
+padding:28px;
+
+border-radius:42px;
+
+text-align:center;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(25px);
+
+-webkit-backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,.12);
+
+box-shadow:
+0 20px 45px rgba(0,0,0,.45),
+0 0 35px rgba(255,105,180,.18);
+
+animation:fadeUp 1.2s;
+
+}
+
+h2{
+
+color:white;
+
+font-size:28px;
+
+margin-bottom:10px;
+
+}
+
+p{
+
+color:#d7d7d7;
+
+margin-bottom:22px;
+
+line-height:28px;
+
+}
+
+video{
+
+width:100%;
+
+aspect-ratio:9/16;
+
+border-radius:28px;
+
+object-fit:cover;
+
+background:black;
+
+box-shadow:0 0 30px rgba(255,105,180,.2);
+
+}
+
+button{
+
+margin-top:25px;
+
+width:220px;
+
+height:56px;
+
+border:none;
+
+border-radius:999px;
+
+font-size:18px;
+
+font-weight:600;
+
+background:#ff4d88;
+
+color:white;
+
+cursor:pointer;
+
+display:none;
+
+transition:.3s;
+
+box-shadow:0 10px 30px rgba(255,77,136,.35);
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.show{
+
+display:inline-block;
+
+animation:fadeUp .7s;
+}
+#hearts{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    bottom:-40px;
+    font-size:24px;
+    opacity:1;
+    animation:floatHeart 4s ease-out forwards;
+    filter:drop-shadow(0 0 10px rgba(255,105,180,.5));
+}
+@keyframes floatHeart{
+    0%{
+        opacity:0;
+        transform:translateY(0) translateX(0) scale(.5) rotate(0deg);
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateY(-100vh)
+            translateX(var(--move))
+            scale(1.4)
+            rotate(360deg);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Before Your Gift... ❤️</h2>
+
+<p>
+I have something special for you.💖💖💖<br>
+
+</p>
+
+<video id="myVideo" controls playsinline preload="auto">
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+<p class="hint">💖 Watch till the end...</p>
+<button id="nextBtn">
+Open Your Gift 💝
+</button>
+
+</div>
+<div id="hearts"></div>
+<script>
+
+const video=document.getElementById("myVideo");
+
+const btn=document.getElementById("nextBtn");
+
+video.onended = function () {
+
+    heartExplosion();
+
+    setTimeout(() => {
+
+        btn.classList.add("show");
+
+    }, 1200);
+
+};
+btn.onclick=function(){
+
+document.body.style.opacity="0";
+
+document.body.style.transition="1s";
+setTimeout(()=>{
+
+window.location.href="forever.html";
+
+},1000);
+
+}
+function heartExplosion(){
+
+const box=document.getElementById("hearts");
+
+for(let i=0;i<18;i++){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+heart.style.left = (45 + Math.random() * 10) + "vw";
+
+heart.style.animationDelay=(Math.random()*0.8)+"s";
+
+heart.style.fontSize=(18+Math.random()*20)+"px";
+heart.style.setProperty("--move",(Math.random()*300-150)+"px");
+box.appendChild(heart);
+
+setTimeout(()=>heart.remove(),4000);
+
+}
+
+}
+</script>
+
+</body>
+</html>
